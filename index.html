@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Energy Meter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">~~
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Smart home dashboard</p>
+          <h1>Energy Meter</h1>
+        </div>
+        <div class="status-strip" aria-label="System status">
+          <span class="pulse"></span>
+          <span>Live monitoring</span>
+        </div>
+      </header>
+
+      <section class="overview" aria-label="Current smart meter readings">
+        <article class="meter-visual" aria-label="Smart meter visual">
+          <div class="meter-device">
+            <div class="meter-screen">
+              <span>Grid</span>
+              <strong id="meterLoad">2.18 kW</strong>
+            </div>
+            <div class="meter-rings">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="device-copy">
+            <p>Home load</p>
+            <strong id="homeLoad">Moderate</strong>
+            <span id="updatedAt">Updated just now</span>
+          </div>
+        </article>
+
+        <article class="reading-card accent-electric">
+          <span class="card-icon">V</span>
+          <p>Voltage</p>
+          <strong><span id="voltageValue">229</span> V</strong>
+          <small id="voltageTrend">Stable</small>
+        </article>
+
+        <article class="reading-card accent-solar">
+          <span class="card-icon">A</span>
+          <p>Current</p>
+          <strong><span id="currentValue">9.6</span> A</strong>
+          <small id="currentTrend">Normal draw</small>
+        </article>
+
+        <article class="reading-card accent-water">
+          <span class="card-icon">kWh</span>
+          <p>Energy Today</p>
+          <strong><span id="energyValue">8.7</span> kWh</strong>
+          <small id="energyTrend">18% below limit</small>
+        </article>
+
+        <article class="reading-card accent-warm">
+          <span class="card-icon">CO2</span>
+          <p>Carbon Footprint</p>
+          <strong><span id="carbonValue">6.4</span> kg</strong>
+          <small id="carbonTrend">Saved 1.2 kg today</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="charts-panel">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Electrical performance</p>
+              <h2>Voltage, Current and Energy</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Chart time range">
+              <button class="active" type="button">Day</button>
+              <button type="button">Week</button>
+              <button type="button">Month</button>
+            </div>
+          </div>
+
+          <div class="chart-stack">
+            <article class="chart-card">
+              <div class="chart-head">
+                <span>Voltage</span>
+                <strong>218-236 V</strong>
+              </div>
+              <canvas id="voltageChart" height="150"></canvas>
+            </article>
+            <article class="chart-card">
+              <div class="chart-head">
+                <span>Current</span>
+                <strong>4.8-12.1 A</strong>
+              </div>
+              <canvas id="currentChart" height="150"></canvas>
+            </article>
+            <article class="chart-card">
+              <div class="chart-head">
+                <span>Energy</span>
+                <strong>8.7 kWh today</strong>
+              </div>
+              <canvas id="energyChart" height="150"></canvas>
+            </article>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="climate-card" aria-label="Temperature and humidity readings">
+            <div class="section-title compact">
+              <div>
+                <p class="eyebrow">Room climate</p>
+                <h2>Comfort</h2>
+              </div>
+            </div>
+            <div class="climate-gauges">
+              <div class="gauge" style="--value: 68">
+                <span class="gauge-ring"></span>
+                <strong><span id="temperatureValue">27</span>&deg;C</strong>
+                <p>Temperature</p>
+              </div>
+              <div class="gauge" style="--value: 58">
+                <span class="gauge-ring"></span>
+                <strong><span id="humidityValue">58</span>%</strong>
+                <p>Humidity</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="automation-card" aria-label="Home automation controls">
+            <div class="section-title compact">
+              <div>
+                <p class="eyebrow">Automation</p>
+                <h2>Devices</h2>
+              </div>
+            </div>
+            <div class="device-list">
+              <label class="device-row">
+                <span>
+                  <strong>Living Room Light</strong>
+                  <small>Schedule 6:30 PM</small>
+                </span>
+                <input type="checkbox" checked />
+              </label>
+              <label class="device-row">
+                <span>
+                  <strong>Ceiling Fan</strong>
+                  <small>Eco speed</small>
+                </span>
+                <input type="checkbox" checked />
+              </label>
+              <label class="device-row">
+                <span>
+                  <strong>Water Heater</strong>
+                  <small>Off peak only</small>
+                </span>
+                <input type="checkbox" />
+              </label>
+              <label class="device-row">
+                <span>
+                  <strong>Outdoor Socket</strong>
+                  <small>Idle protection</small>
+                </span>
+                <input type="checkbox" />
+              </label>
+            </div>
+          </section>
+
+          <section class="carbon-card" aria-label="Carbon footprint summary">
+            <div>
+              <p class="eyebrow">Carbon impact</p>
+              <h2>Cleaner Usage</h2>
+            </div>
+            <div class="carbon-meter">
+              <span></span>
+            </div>
+            <p>
+              Your current usage is tracking below the daily target. Automation
+              has reduced standby consumption by <strong>14%</strong>.
+            </p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
